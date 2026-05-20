@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Категорії</title>
+</head>
+<body>
+    <h1>Категорії</h1>
+    <ul>
+        {% for category in categories %}
+            <li>{{ category.name }} — {{ category.recipe_count }} рецептів</li>
+        {% empty %}
+            <li>Категорій поки немає</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'main' %}">На головну</a>
+</body>
+</html>

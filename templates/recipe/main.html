@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Головна</title>
+</head>
+<body>
+    <h1>Останні рецепти</h1>
+    <ul>
+        {% for recipe in latest_recipes %}
+            <li>
+                <h2>{{ recipe.title }}</h2>
+                <p>{{ recipe.description }}</p>
+                <small>{{ recipe.created_at }}</small>
+            </li>
+        {% empty %}
+            <li>Рецептів поки немає</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'category_list' %}">Всі категорії</a>
+</body>
+</html>
